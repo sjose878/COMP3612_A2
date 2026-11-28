@@ -8,6 +8,7 @@ document.addEventListener("DOMContentLoaded", () => {
         getCategories(data.products);
         addBrowseProducts(data.products);
         addFeaturedProducts(data.products);
+        updateCartView(); // Display cart items from localStorage
     } else {
     // Fetch data from API if not already in localStorage
     fetch("https://dummyjson.com/products?limit=100")
