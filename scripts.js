@@ -567,6 +567,33 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
+    // Sorts products in alphabetical order
+    function sortProductsByName(products) {
+        // Line taken from https://stackoverflow.com/questions/6712034/sort-array-by-firstname-alphabetically-in-javascript
+        products.sort( (a,b) => a.title.localeCompare(b.title));
+    }
+
+    // Sorts products from lowest to highest price
+    function sortProductsByPrice(products) {
+        console.log("Type of price:" + typeof(products[0].price));
+        products.sort( (a,b) => a.price - b.price);
+    }
+
+    /*
+    Sort products by their category. Categories are sorted A-Z.
+    Products with the same category are further sorted by their title.
+    */
+    function sortProductsByCategory(products) {
+        products.sort( (a,b) => {
+            let categoryCompare = a.category.localeCompare(b.category);
+            // If two products have the same category, sort by their name.
+            if (categoryCompare !== 0) {
+                return categoryCompare
+            }
+            return a.title.localeCompare(b.title);
+        });   
+    }
+
     function scrollProductImgs(product, i) {
         document.querySelector("#single-product-left").addEventListener("click", () => {
             i -= 1;
