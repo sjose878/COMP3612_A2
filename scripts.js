@@ -1,10 +1,13 @@
 document.addEventListener("DOMContentLoaded", () => {
     // Attempt to fetch product data if it is already in localStorage
     const data = JSON.parse(localStorage.getItem("data"));
+    // Retrieve cart data from localStorage if it was already stored there.
+    const cart = retrieveCartStorage();
     if (data) {
         // Put .then functions in a parent function?
         getCategories(data.products);
         addBrowseItems(data.products);
+        updateCartView(); // Dsiplay cart items from localStorage
     } else {
     // Fetch data from API if not already in localStorage
     fetch("https://dummyjson.com/products?limit=100")
@@ -18,13 +21,8 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
     
-
     const pages = [{button: "home", view: "home"}, {button: "browser", view: "browser"}, {button: "cart", view: "cart"}, {button: "category", view: "category"}, {button: "logo", view: "home"}];
 
-    // localStorage version
-    //const cart = retrieveCartStorage();
-    // No localStorage for testing.
-    const cart = [];
     /*
     Adds event listeners to buttons that will open and close a dialog element.\
 
@@ -90,7 +88,14 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     /*
-    Constructor for Cart Item object. 
+    Constructor for a Cart Item instance. 
+
+    @class
+    @param: thumbnail   the thumbnail image of product
+    @param: title   the name of product
+    @param: price   the price of product
+    @param: sku     the stock keeping unit of produxt
+    @param: quantity    how many of this product is in the cart
     */
     function CartItem(thumbnail, title, price, sku, quantity) {
         this.thumbnail = thumbnail;
@@ -104,12 +109,10 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     /*
-    Event handler that adds a specific product to cart.
+    Event handler that adds a specific product to cart. A Cart Item instance is either created or an existing instance's quantity is increased.
     Add to cart button will update cart and cart-view markup
 
-    NEEDS ADDRESSING:
-    -localStorage
-    -updateCartView at the start?
+    @param: e   the element with the specific product data attributes. Either a button or form element.
     */
     function addToCart(e) {
         // Don't try submitting to server
@@ -127,12 +130,12 @@ document.addEventListener("DOMContentLoaded", () => {
         if (match) {
             match.quantity += num_items;
         } else {
-            //Create cart item object  
+            // Create cart item instance  
             const item = new CartItem(thumbnail, title, price, sku, num_items);
             cart.push(item);
         }  
         // Update localStorage
-        //updateCartStorage();
+        updateCartStorage();
         // Update display for cart view
         updateCartView();
         // Display toaster notification when button is clicked.
@@ -140,7 +143,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     /*
-    Event handler for removing a cart item.
+    Event handler for removing a cart item. A Cart Item instance is either removed or an existing instance's quantity is decremented.
     Updates cart array and the updates display.
     */
     function removeCartItemHandler(e) {
@@ -149,11 +152,9 @@ document.addEventListener("DOMContentLoaded", () => {
         
         let match = cart.find(c => c.sku === sku);
         if (match) {
-            console.log("match found");
             // If quantity = 1, remove the item from cart array.
             if (match.quantity <= 1) {
                 let i = cart.findIndex(c => c.sku === sku);
-                console.log("cart index:" + i)
                 // safeguard to make sure splice only happens when item is found.
                 if (i != -1) {
                     cart.splice(i, 1);
@@ -166,13 +167,13 @@ document.addEventListener("DOMContentLoaded", () => {
             console.log("removeCartItemHandler: could not find item to remove");
         }
         // Update localStorage
-        //updateCartStorage();
+        updateCartStorage();
         // Update display for cart view
         updateCartView();
     }
 
     /*
-    Updates cart view display with to show items currently in cart..
+    Updates cart view display with to show items currently in cart.
     Goes through cart array to get product details and makes markup for each item.
     */
     function updateCartView() {
@@ -249,13 +250,10 @@ document.addEventListener("DOMContentLoaded", () => {
     Taken from lab10-ex11
     */
     function retrieveCartStorage() {        
-        // Recreate CartItem instance after decoding from JSON
-        return JSON.parse(localStorage.getItem('cart')).map(item => {
-            const cartItem = new CartItem(item.thumbnail, item.title, item.price, item.sku);
-            cartItem.quantity = item.quantity;
-            return cartItem;
-        })
-                        || []; // Return empty array if key value does not exist
+        const newCart = JSON.parse(localStorage.getItem('cart'))
+                        || []; // Return an empty array if 'cart' key not already in localStorage
+        // Turn JSON data back into an array of CartItems.
+        return newCart.map(c => new CartItem(c.thumbnail, c.title, c.price, c.sku, c.quantity));
     }
 
     /*
@@ -273,6 +271,10 @@ document.addEventListener("DOMContentLoaded", () => {
     */
     function removeCartStorage() {
         localStorage.removeItem('cart');
+        // Also empty the cart array for updateCartView
+        while (cart.length > 0) {
+            cart.pop();
+        }
     }
     
     /*
@@ -371,17 +373,15 @@ document.addEventListener("DOMContentLoaded", () => {
         // Shipping is free if merchandise price > $500
         let shippingPrice = 0;
         if (merchandisePrice <= FREE_SHIPPING_THRESHOLD) {
-            console.log("Shipping price applied");
             let match = shippingInfo.destinations.find(d => d.destination == destination);
             shippingPrice += match.shippingPrices[shipping.toLowerCase()];
         } else {
-            console.log("Shipping is free!");
+            console.log("Destination not Canada, shipping is free!");
         }
         // Apply tax only if destination is Canada
         let taxPrice = 0;
         if (destination === "Canada") {
             taxPrice = merchandisePrice * TAX_RATE;
-            console.log("Canada selected, applying 5% tax");
         }
         let totalPrice = 0;
         totalPrice += merchandisePrice;
@@ -404,7 +404,6 @@ document.addEventListener("DOMContentLoaded", () => {
             cart.forEach(c => {
                 total += c.subtotal();
             })
-            console.log("merch total:" + total);
             return total;
         }
     }
@@ -415,15 +414,12 @@ document.addEventListener("DOMContentLoaded", () => {
     function checkout(e) {
         // Don't try submitting to server
         e.preventDefault();
-        // Display toast notification
-        toasterHandler("#toast-checkout", "Order placed!");
         // clear cart
         removeCartStorage();
-        // TEMPORARY non-localStorage ver
-        while (cart.length > 0) {
-            cart.pop();
-        }
+        // Update cart display
         updateCartView();
+        // Display toast notification
+        toasterHandler("#toast-checkout", "Order placed!");
         // Return to home view
         // ADDRESS ME
     }
