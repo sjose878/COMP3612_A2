@@ -423,7 +423,10 @@ document.addEventListener("DOMContentLoaded", () => {
         // Display toast notification
         toasterHandler("#toast-checkout", "Order placed!");
         // Return to home view
-        // ADDRESS ME
+        const cart = document.querySelector("#view-cart");
+        cart.classList.add("hidden");
+        const home = document.querySelector("#view-home");
+        home.classList.remove("hidden");
     }
 
     /*
