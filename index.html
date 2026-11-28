@@ -265,7 +265,7 @@
               </tr>
               <tr>
                 <td><strong>Total</strong></td>
-                <td id="cart-total-price"><strong>$temp</strong></td>
+                <td id="cart-total-price" class="font-bold"></td>
               </tr>
             </table>
           </div>
@@ -276,7 +276,7 @@
             <select id="cart-shipping-choice" class="bg-white m-3">
               <option>Standard</option>
               <option>Express</option>
-              <option>International</option>
+              <option>Priority</option>
             </select>
             <select id="cart-destination-choice" class="bg-white m-3">
               <option>Canada</option>
@@ -286,7 +286,6 @@
             </div>
           </form>
 
-          <!--NOTE: Needs to be type=submit BUT it reloads the page and closes the toaster immediatley. Extra JS needed to not cose toaster upon submission-->
           <button id="checkout-btn" type="submit" form="cart-checkout-form" class="bg-yellow-300 text-black text-2xl font-bold rounded-full p-4 cursor-pointer hover:bg-yellow-400">Checkout</button>
         </section>
       </div>
