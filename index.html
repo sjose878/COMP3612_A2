@@ -32,29 +32,18 @@
     <div id="view-home" class="visible min-h-screen">
       <main class="bg-linear-to-r from bg-blue-500 to-cyan-500 text-yellow-300 m-10 p-5 rounded-2xl text-4xl font-bold">
           <!--REPLACE with real porduct. LINK to browse view with appropriate category-->
-        <button class="w-full cursor-pointer">
-          <h1 id="home-tagline" class="mb-5 text-left">Shop the latest laptops this holiday</h1>
+        <button id="home-shop-button" class="w-full cursor-pointer">
+          <h1 id="home-tagline" class="mb-5 text-left">Shop the greatest gifts this holiday</h1>
           <img id="home-hero-img" src="#" alt="Featured Category Img" class="block m-auto max-h-100">
-          <h2 class="underline mt-5 max-w-22 mx-auto hover:no-underline">Shop</h2>
+          <h2 class="underline mt-5 max-w-22 mx-auto hover:no-underline hover:text-yellow-500">Shop</h2>
         </button>
       </main>
-      <section class="m-10 p-5">
-        <h1 class="font-bold text-2xl">Featured Products</h1>
-        <ul id="featured-products" class="grid grid-cols-5 gap-1">
+      <section class="m-10 p-5 bg-gray-200">
+        <h1 class="font-extrabold text-5xl text-blue-500 pb-4">Featured Products</h1>
+        <ul id="featured-products" class="grid grid-cols-5 gap-1  mb-3">
             <!--REPLACE THIS MARKUP WITH JS CODE-->
-            <li class="bg-white m-2 p-1">
-              <!--This button activates single product view for corresponding product-->
-              <button class="grid grid-cols-1 text-left p-2 cursor-pointer">
-                <img src="#" alt="thumbnail" class="">
-                <p>Flinstones Vitamin Gummies</p>
-                <p class="font-bold">$67</p>
-              </button>
-              <!--This button adds the product to cart-->
-              <button class="bg-blue-700 text-white font-bold rounded-full w-full mt-2 mb-2 cursor-pointer hover:bg-blue-800">+ Add</button>
-            </li>
-          </ul>
+        </ul>
       </section>
-      <div id="home-product-scroll"></div>
     </div>
 
     <!--Browse View-->
@@ -116,8 +105,8 @@
           </form>
         </aside>
 
-        <main class="bg-gray-200">
-          <form id="browse-sort" class="m-3">
+        <main class="bg-gray-200 pb-5">
+          <form id="browse-sort" class="m-3 mb-3">
             <label>Sort by:</label>
             <select class="bg-white">
               <option>Product Name</option>
@@ -145,6 +134,7 @@
           </ul>
         </main>
       </div>
+      <div class="p-5 bg-white"></div>
     </div>
 
     <!--Category View-->
@@ -158,6 +148,7 @@
         <button id="categories-left" class="ml-8 mb-3 text-8xl font-extrabold text-yellow-300 hover:text-yellow-500">←</button>
         <button id="categories-right" class="mr-8 mb-3 text-8xl font-extrabold text-yellow-300 hover:text-yellow-500">→</button>
       </div>
+    
     </div>
 
     <!--Single Product View-->
