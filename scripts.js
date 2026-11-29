@@ -1005,12 +1005,29 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // Remove filter from filters array.
     function removeFilter(value) {
+        // Check if its a price filter.
+        console.log("removeFilter value:" + value)
+        if (value == "over") {
+            value = document.querySelector("#browse-over-input").value;
+        } 
+        if (value == "under") {
+            value = document.querySelector("#browse-under-input").value;
+        } 
+        // Other filter types.
         let indexFilter = filters.findIndex(filter => filter.value === value);
         if (indexFilter !== -1) {
             filters.splice(indexFilter, 1);
         }
+        
+        
     }
 
+    /*
+    Filter products array with the selected filters.
+
+    @param: products    the array of all products
+    @return: filteredProducts   products to be displayed after filtering.
+    */
     function filterProducts(products) {
         // Apply each filter
         let filteredProducts = [...products];
@@ -1091,7 +1108,7 @@ document.addEventListener("DOMContentLoaded", () => {
                     input.checked = false;
                 }
             });
-            removeFilter(filter.value);
+            removeFilter(filter);
             li.remove();
         });
 
