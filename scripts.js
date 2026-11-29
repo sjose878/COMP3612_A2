@@ -550,32 +550,6 @@ document.addEventListener("DOMContentLoaded", () => {
         addCategoryFilter(categories);
     }
 
-    /*
-    Displays what product filters are applied at the top of browse view.
-    */
-    function displayAppliedFilters() {
-        const ul = document.querySelector("#browse-applied-filters");
-        ul.innerHTML = "";
-
-
-        const li = document.createElement("li");
-        li.classList.add("border", "pl-2", "pr-2");
-
-        const btn = document.createElement("button");
-        btn.textContent = "X";
-        btn.classList.add("cursor-pointer");
-
-        const span = document.createElement("span");
-        span.textContent = "Example Filter";
-
-        li.appendChild(btn);
-        li.appendChild(span);
-        ul.appendChild(li);
-
-        function filterMarkup() {
-            
-        }
-    }
 
     
     function filterName(prod_title, name) {
@@ -639,7 +613,7 @@ document.addEventListener("DOMContentLoaded", () => {
     function addBrowseProducts(products) {
         // Sort the products as specified by the sort select form.
         sortProducts(products);
-        displayAppliedFilters();
+
         const ul = document.querySelector("#browse-products-list");
         // Clear products when a new sort is applied.
         ul.innerHTML = "";
@@ -927,8 +901,15 @@ document.addEventListener("DOMContentLoaded", () => {
                     document.querySelectorAll(`input[name="${filter}"]`).forEach(other => {
                         if (other !== input) {
                             other.checked = false;
+                            // Remove old filter
+                            removeFilter(other.value);
                         }
                     });
+                    // Save applied filters. Prevent duplicate filters.
+                    if (!filters.find(filter => filter === input.value)) {
+                        filters.push(input.value);
+                    }
+                    console.log("filters:" + filters);
 
                     if (input.value == "over") {
                         console.log(filter, document.querySelector("#browse-over-input").value);
@@ -940,9 +921,51 @@ document.addEventListener("DOMContentLoaded", () => {
                         console.log(filter, input.value);
                     }
                 }
+                // Remove filter if unchecked.
+                if (!input.checked) {
+                    removeFilter(input.value);
+                    console.log("filters:" + filters);
+                }
             })});
         })
     }
 
     getFilterValues();
+
+    // Remove filter from filters array.
+    function removeFilter(filter) {
+        let indexFilter = filters.indexOf(filter);
+        if (indexFilter !== -1) {
+            filters.splice(indexFilter, 1);
+        }
+    }
+
+    /*
+    Displays what product filters are applied at the top of browse view.
+    */
+    function displayAppliedFilters() {
+        const ul = document.querySelector("#browse-applied-filters");
+        ul.innerHTML = "";
+
+        // TODO put markup in function and call it for every applied filter.
+
+
+        const li = document.createElement("li");
+        li.classList.add("border", "pl-2", "pr-2");
+
+        const btn = document.createElement("button");
+        btn.textContent = "X";
+        btn.classList.add("cursor-pointer");
+
+        const span = document.createElement("span");
+        span.textContent = "Example Filter";
+
+        li.appendChild(btn);
+        li.appendChild(span);
+        ul.appendChild(li);
+
+        function filterMarkup() {
+            
+        }
+    }
 });
