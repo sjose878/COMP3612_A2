@@ -511,9 +511,24 @@ document.addEventListener("DOMContentLoaded", () => {
             p.textContent = category.charAt(0).toUpperCase() + category.replace("-", " ").slice(1); // https://www.w3schools.com/jsref/jsref_replace.asp, https://stackoverflow.com/questions/1026069/how-do-i-make-the-first-letter-of-a-string-uppercase-in-javascript 
             p.className = "cursor-pointer hover:underline hover:text-yellow-300";
 
+            // Add event that leads to browse view with category filter applied.
             card.addEventListener("click", () => {
-                alert(`you clicked ${p.textContent}`);
-                // replace with category filter later ************************************************************************************************
+                // Clear any previous filters
+                while (filters.length > 0) {
+                    filters.pop();
+                }
+                // Apply specific category filter.
+                addFilter("category", category);
+
+                // Update browse display
+                addBrowseProducts(data.products);
+                displayAppliedFilters();
+
+                // Bring user to browse view
+                const category_view = document.querySelector("#view-category");
+                category_view.classList.add("hidden");
+                const browse_view = document.querySelector("#view-browser");
+                browse_view.classList.remove("hidden");
             });
             
             card.appendChild(img);
@@ -982,11 +997,12 @@ document.addEventListener("DOMContentLoaded", () => {
         if (value === "name") {
             nameInput = document.querySelector("#browse-name-input").value;
         }
-        console.log("addFilter invoked")
+        console.log("addFilter invoked");
         const filter = new Filter(type, value, priceMode, nameInput);
         console.log(filter.type);
         filters.push(filter);
     }
+
     // Remove filter from filters array.
     function removeFilter(value) {
         let indexFilter = filters.findIndex(filter => filter.value === value);
