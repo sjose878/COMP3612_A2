@@ -560,6 +560,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     function addBrowseProducts(products) {
+        sortProducts(products);
         const ul = document.querySelector("#browse-products-list");
 
         products.forEach(product => {
@@ -567,6 +568,28 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
+    function sortProducts(products) {
+        // Sort products array
+        const select = document.querySelector("#browse-sort select");
+        if (select.value == "Product Name") {
+            sortProductsByName(products);
+        }
+        if (select.value == "Price") {
+            sortProductsByPrice(products);
+        }
+        if (select.value == "Category") {
+            sortProductsByCategory(products);
+        }
+    }
+
+    /*
+    Attaches event listeners for sort options in browse view.
+    */
+    function setUpBrowseSortHandler() {
+        const select = document.querySelector("#browse-sort select");
+        select.addEventListener("change", addBrowseProducts);
+    }
+    setUpBrowseSortHandler();
     // Sorts products in alphabetical order
     function sortProductsByName(products) {
         // Line taken from https://stackoverflow.com/questions/6712034/sort-array-by-firstname-alphabetically-in-javascript
