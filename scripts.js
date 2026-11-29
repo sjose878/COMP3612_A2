@@ -1013,13 +1013,12 @@ document.addEventListener("DOMContentLoaded", () => {
         if (value == "under") {
             value = document.querySelector("#browse-under-input").value;
         } 
+
         // Other filter types.
         let indexFilter = filters.findIndex(filter => filter.value === value);
         if (indexFilter !== -1) {
             filters.splice(indexFilter, 1);
         }
-        
-        
     }
 
     /*
@@ -1069,7 +1068,7 @@ document.addEventListener("DOMContentLoaded", () => {
         return filteredProducts;
     }
 
-    // Make the department links update browse products when interacted.
+    // Make the department select filters update browse products when interacted.
     function setUpFilterProductsHandler() {
         const name_checkbox = document.querySelector("#browse-name-checkbox");
         const name_input = document.querySelector("#browse-name-input");
@@ -1109,6 +1108,8 @@ document.addEventListener("DOMContentLoaded", () => {
                 }
             });
             removeFilter(filter);
+            // Update browse display.
+            addBrowseProducts(data.products);
             li.remove();
         });
 
@@ -1154,6 +1155,8 @@ document.addEventListener("DOMContentLoaded", () => {
                     }
                 });
                 removeFilter(filter.value);
+                // Update rowse display
+                addBrowseProducts(data.products);
             });
         });
     }
