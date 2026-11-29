@@ -514,6 +514,14 @@ document.addEventListener("DOMContentLoaded", () => {
         addCategories(categories, thumbnails); 
     }
 
+    function filterName(prod_title, name) {
+        return prod_title === name;
+    }
+
+    function filterMaxPrice(prod_price, max_price) {
+        return prod_price < max_price;
+    }
+
     // creates product card for browse or featured products
     function addProductCard(product) {
         const li = document.createElement("li");
