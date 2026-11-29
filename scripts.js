@@ -119,9 +119,9 @@ document.addEventListener("DOMContentLoaded", () => {
     function Filter() {
         this.name = "";
         this.category = "";
-        this.rating = 0;
-        this.priceMode = "";
-        this.price = 0;
+        this.rating = -1;
+        this.underPrice = -1;
+        this.overPrice = -1;
     }
 
     /*
@@ -548,6 +548,34 @@ document.addEventListener("DOMContentLoaded", () => {
         addCategoryFilter(categories);
     }
 
+    /*
+    Displays what product filters are applied at the top of browse view.
+    */
+    function displayAppliedFilters() {
+        const ul = document.querySelector("#browse-applied-filters");
+        ul.innerHTML = "";
+
+
+        const li = document.createElement("li");
+        li.classList.add("border", "pl-2", "pr-2");
+
+        const btn = document.createElement("button");
+        btn.textContent = "X";
+        btn.classList.add("cursor-pointer");
+
+        const span = document.createElement("span");
+        span.textContent = "Example Filter";
+
+        li.appendChild(btn);
+        li.appendChild(span);
+        ul.appendChild(li);
+
+        function filterMarkup() {
+            
+        }
+    }
+
+    
     function filterName(prod_title, name) {
         return prod_title === name;
     }
@@ -609,7 +637,7 @@ document.addEventListener("DOMContentLoaded", () => {
     function addBrowseProducts(products) {
         // Sort the products as specified by the sort select form.
         sortProducts(products);
-
+        displayAppliedFilters();
         const ul = document.querySelector("#browse-products-list");
         // Clear products when a new sort is applied.
         ul.innerHTML = "";
