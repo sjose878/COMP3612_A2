@@ -497,6 +497,24 @@ document.addEventListener("DOMContentLoaded", () => {
         scrollCategories(div);
     }
 
+    function addCategoryFilter(categories) {
+        const div = document.querySelector("#browse-category-options");
+        categories.forEach(category => {
+            const input = document.createElement("input");
+            input.type = "checkbox";
+            input.id = `browse-${category}-option`;
+            input.className = `peer/${category}`;
+
+            const span = document.createElement("span");
+            span.className = `peer-checked/${category}:font-bold`;
+            span.textContent = category.charAt(0).toUpperCase() + category.replace("-", " ").slice(1);;
+
+            div.appendChild(input);
+            div.appendChild(span);
+            // <input type="checkbox" id="browse-beauty-option" class="peer/beauty"><span class="peer-checked/beauty:font-bold">Beauty</span>
+        });
+    }
+
     function getCategories(products) {
         const categories = new Set([]);
         const thumbnails = [];
@@ -512,6 +530,7 @@ document.addEventListener("DOMContentLoaded", () => {
         });
 
         addCategories(categories, thumbnails); 
+        addCategoryFilter(categories);
     }
 
     function filterName(prod_title, name) {
@@ -847,5 +866,5 @@ document.addEventListener("DOMContentLoaded", () => {
         pages.forEach(item => document.querySelector(`#view-${item.view}`).classList.add("hidden"));
         document.querySelector("#view-browser").classList.remove("hidden");
     });
-    
+   
 });
