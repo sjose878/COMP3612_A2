@@ -103,8 +103,8 @@
         </aside>
 
         <main class="bg-gray-200 pb-5">
-          <form id="browse-sort" class="m-3 mb-3">
-            <label>Sort by:</label>
+          <form id="browse-sort" class="m-3 mb-3 text-right">
+            <label class="font-bold">Sort by:</label>
             <select class="bg-white">
               <option>Product Name</option>
               <option>Price</option>
@@ -112,18 +112,13 @@
             </select>
           </form>
 
-          <span id="browse-results" class="m-3 text-3xl font-extrabold text-blue-500">Results</span> <!-- find better type -->
-          <button id="browse-clear-filters" class="border rounded-b-sm pl-3 pr-3 cursor-pointer">X Clear All</button>
-          
-            <!--populate w/ js. make them clickable to delete single filter?
-            like <button>X {filter name}</button>
-            REMOVE markup and replace with JS
-            -->
+          <div class="text-center">
+            <span id="browse-results" class="m-3 text-3xl font-extrabold text-blue-500">Results</span>
+            <button id="browse-clear-filters" class="border rounded-b-sm pl-3 pr-3 cursor-pointer">X Clear All</button>
+          </div>
+
           <ul id="browse-applied-filters" class="flex flex-row gap-3 m-3">
-            <li class="border pl-2 pr-2">
-              <button class="cursor-pointer">X</button>
-              <span>Example filter</span>
-            </li>
+            <!-- populate w/ JS -->
           </ul>
 
           <ul id="browse-products-list" class="grid grid-cols-4 gap-1">
@@ -232,16 +227,7 @@
             </tr>
           </thead>
           <tbody>
-            <!--REPLACE with JS that populates table with cart items
-            <tr>
-              <td><button class="text-blue-900 font-bold hover:underline">Remove</button></td>
-              <td><img src="#" alt="thumbnail" class="max-h-20"></td>
-              <td>Product Title</td>
-              <td>$0.00</td>
-              <td>quantity</td>
-              <td>price*quantity</td>
-            </tr>
-            -->
+            <!--REPLACE with JS that populates table with cart items-->
           </tbody>
         </table>
 

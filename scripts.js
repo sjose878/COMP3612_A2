@@ -53,6 +53,9 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
     
+    /*
+    Adds the event handlers to unhide and hide views for each of the header buttons
+    */
     function addHeaderButtonEvents(){
         // all other buttons in header
         for (let page of pages) {
@@ -70,6 +73,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     addHeaderButtonEvents();
+
     // Add checkout event to checkout button. Place this in a function??
     const checkout_btn = document.querySelector("#checkout-btn");
     checkout_btn.addEventListener("click", checkout);
@@ -460,9 +464,14 @@ document.addEventListener("DOMContentLoaded", () => {
     }
     setUpCheckoutHandler(); // NOTE: move me to a main function?
 
-    //categories
+    /*
+    Adds the event handler to the buttons 
+    for scrolling through categories.
+
+    @param: div The categories div where the all the category cards are.
+    */
     function scrollCategories(div) {
-        // https://developer.mozilla.org/en-US/docs/Web/API/Window/scrollBy 
+        // scrollBy functionality researched from https://developer.mozilla.org/en-US/docs/Web/API/Window/scrollBy 
         document.querySelector("#categories-left")
         .addEventListener("click", () => {
             div.scrollBy({
@@ -480,6 +489,12 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
+    /*
+    Adds each category card to the categories view. 
+
+    @param: categories The set of every category found in the data.
+    @param: thumbnails The array of product thumbnail images used for each category.
+    */
     function addCategories(categories, thumbnails) {              
         const div = document.querySelector("#categories");
         let i = 0;
@@ -498,7 +513,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
             card.addEventListener("click", () => {
                 alert(`you clicked ${p.textContent}`);
-                // replace with category filter later
+                // replace with category filter later ************************************************************************************************
             });
             
             card.appendChild(img);
@@ -510,14 +525,19 @@ document.addEventListener("DOMContentLoaded", () => {
         scrollCategories(div);
     }
 
+    /*
+    Creates the checkbox option for each category for the filter feature in browse.
+
+    @param: categories The set of every category found in the data.
+    */
     function addCategoryFilter(categories) {
         const div = document.querySelector("#browse-category-options");
         div.innerHTML = "";
+
         categories.forEach(category => {
             const input = document.createElement("input");
             input.type = "checkbox";
             input.name = "category";
-            input.id = `browse-${category}-option`;
             input.className = `peer/${category}`;
             input.value = category;
 
@@ -527,10 +547,14 @@ document.addEventListener("DOMContentLoaded", () => {
 
             div.appendChild(input);
             div.appendChild(span);
-            // <input type="checkbox" id="browse-beauty-option" class="peer/beauty"><span class="peer-checked/beauty:font-bold">Beauty</span>
         });
     }
 
+    /*
+    Finds every single unique category used by the products and stores them in a set. 
+
+    @param: products The array of every product.
+    */
     function getCategories(products) {
         const categories = new Set([]);
         const thumbnails = [];
@@ -548,8 +572,6 @@ document.addEventListener("DOMContentLoaded", () => {
         addCategories(categories, thumbnails); 
         addCategoryFilter(categories);
     }
-
-
     
     function filterName(prod_title, name) {
         return prod_title === name;
@@ -564,7 +586,12 @@ document.addEventListener("DOMContentLoaded", () => {
         return categories.includes(prod_category);
     }
 
-    // creates product card for browse or featured products
+    /*
+    Creates the markup for the product card that is displayed in browse and
+    the featured products section of home.
+
+    @param: products The array of every product.
+    */
     function addProductCard(product) {
         const li = document.createElement("li");
         li.className = "bg-white m-2 p-1 rounded-md flex flex-col";
@@ -586,19 +613,15 @@ document.addEventListener("DOMContentLoaded", () => {
         const cart_button = document.createElement("button");
         cart_button.className = "mt-auto bg-blue-700 text-white font-bold rounded-full w-full mt-2 mb-2 cursor-pointer hover:bg-blue-800";
         cart_button.textContent = "+ Add";
+
         // addToCart event is attached to button. Don't have to worry about quantity.
         setUpAddToCartHandler(cart_button, product, 1);
 
-
-
-        // CREATE SINGLE HANDLER FOR STUFF LIKE THIS????????????????????????????????
         product_button.addEventListener("click", () => {
             addProductPage(product);
             pages.forEach(product => document.querySelector(`#view-${product.view}`).classList.add("hidden"));
             document.querySelector("#view-single-product").classList.remove("hidden");
         });
-
-
 
         product_button.appendChild(img);
         product_button.appendChild(title);
@@ -609,6 +632,11 @@ document.addEventListener("DOMContentLoaded", () => {
         return li;
     }
 
+    /*
+    Adds each product card after they have been sorted to the browse list.
+
+    @param: products The array of every product.
+    */
     function addBrowseProducts(products) {
         // Apply filters if any.
         const newProducts = filterProducts(products);
@@ -625,6 +653,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
     /*
     Gets the sort option that is selected and sorts products by the sort option.
+
+    @param: products 
     */
     function sortProducts(products) {
         const select = document.querySelector("#browse-sort select");
@@ -699,6 +729,11 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
+    /*
+    Creates the markup for a singular review for the single product view.
+
+    @param: review The current review to be used.
+    */
     function addProductReviews(review) {
         const li = document.createElement("li");
 
@@ -736,6 +771,12 @@ document.addEventListener("DOMContentLoaded", () => {
         return li;
     }
 
+    /*
+    Creates the markup for the product specifications for the single product view.
+
+    @param: product The current product for single product view
+    @param: dimensions The current product's dimensions
+    */
     function addProductSpecifications(product, dimensions) {
         const tr = document.createElement("tr");
         tr.className = "odd:bg-white even:bg-gray-200";
@@ -759,6 +800,10 @@ document.addEventListener("DOMContentLoaded", () => {
         return tr;
     }
 
+    /*
+    Adds the event handlers for switching between the reviews and specifications
+    on the single product view.
+    */
     function switchProductTab() {
         const specifications_button = document.querySelector("#product-specification-button");
         const reviews_button = document.querySelector("#product-reviews-button");
@@ -781,7 +826,11 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
-    //prob gonna split into more functions later.
+    /*
+    Creates the single product view.
+
+    @param: product The current product for single product view
+    */
     function addProductPage(product) {
         //breadcrumb nav
         document.querySelector("#nav-single-product-category")
@@ -867,11 +916,15 @@ document.addEventListener("DOMContentLoaded", () => {
         switchProductTab();    
     };
 
-    // home featured products
+    /*
+    Adds 5 random products to the featured products section on the home view.
+
+    @param: product The array of every product.
+    */
     function addFeaturedProducts(products) {    
         const featured_products = new Set();
 
-        // https://stackoverflow.com/questions/1527803/generating-random-whole-numbers-in-javascript-in-a-specific-range
+        // Generating random number code used from https://stackoverflow.com/questions/1527803/generating-random-whole-numbers-in-javascript-in-a-specific-range
         while(featured_products.size < 5) {
             let i = Math.floor(Math.random() * products.length);
             featured_products.add(products[i]); 
@@ -911,25 +964,16 @@ document.addEventListener("DOMContentLoaded", () => {
                         addFilter(filter, input.value);
                     }
                     console.log("filters length:" + filters.length);
-
-                    if (input.value == "over") {
-                        console.log(filter, document.querySelector("#browse-over-input").value);
-                    } else if (input.value == "under") {
-                        console.log(filter, document.querySelector("#browse-under-input").value);
-                    } else if (input.value == "name") {
-                        console.log(filter, document.querySelector("#browse-name-input").value);
-                    } else {
-                        console.log(filter, input.value);
-                    }
                 }
                 // Remove filter if unchecked.
                 if (!input.checked) {
                     removeFilter(input.value);
                     console.log("filters length:" + filters.length);
                 }
+                displayAppliedFilters();
             })});
-        })
-    }
+        });
+    };
 
     getFilterValues(); // NOTE: put into main function?
 
@@ -958,12 +1002,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
     // Remove filter from filters array.
     function removeFilter(value) {
-        console.log("value.value:" + value)
-        let indexFilter = filters.findIndex(filter => {
-            console.log("filter.value:" + filter.value);
-            return filter.value === value
-        });
-        console.log(indexFilter);
+        let indexFilter = filters.findIndex(filter => filter.value === value.value);
         if (indexFilter !== -1) {
             filters.splice(indexFilter, 1);
         }
@@ -1009,6 +1048,50 @@ document.addEventListener("DOMContentLoaded", () => {
         } )
         return filteredProducts;
     }
+    
+    /*
+    Creates the markup for a singular filter to be displayed in browse view.
+    Also creates the event handler to remove the markup.
+
+    @param: filter The current filter to be displayed
+    */
+    function createFilterMarkup(filter) {
+        const li = document.createElement("li");
+        li.classList.add("border", "pl-2", "pr-2");
+
+        const btn = document.createElement("button");
+        btn.textContent = "X ";
+        btn.classList.add("cursor-pointer");
+
+        btn.addEventListener("click", () => {
+            document.querySelectorAll(`input[name="${filter.type}"]`).forEach(input => {
+                if (input.checked) {
+                    input.checked = false;
+                }
+            });
+            removeFilter(filter);
+            li.remove();
+        });
+
+        const span = document.createElement("span");
+        span.textContent = " ";
+        if (filter.type == "rating") {
+            span.textContent += "★".repeat(Number(filter.value));
+        } else if (filter.value == "name") {
+            span.textContent += document.querySelector("#browse-name-input").value;
+        } else if (filter.value == "under") {
+            span.textContent += "Under $" + document.querySelector("#browse-under-input").value;
+        } else if (filter.value == "over") {
+            span.textContent += "Over $" + document.querySelector("#browse-over-input").value;
+        } else {
+            const category = filter.value
+            span.textContent += category.charAt(0).toUpperCase() + category.replace("-", " ").slice(1);;
+        };
+
+        li.appendChild(btn);
+        li.appendChild(span);
+        return li;
+    }
 
     /*
     Displays what product filters are applied at the top of browse view.
@@ -1017,25 +1100,23 @@ document.addEventListener("DOMContentLoaded", () => {
         const ul = document.querySelector("#browse-applied-filters");
         ul.innerHTML = "";
 
-        // TODO put markup in function and call it for every applied filter.
+        filters.forEach(filter => {
+            ul.appendChild(createFilterMarkup(filter));
+        });
 
-
-        const li = document.createElement("li");
-        li.classList.add("border", "pl-2", "pr-2");
-
-        const btn = document.createElement("button");
-        btn.textContent = "X";
-        btn.classList.add("cursor-pointer");
-
-        const span = document.createElement("span");
-        span.textContent = "Example Filter";
-
-        li.appendChild(btn);
-        li.appendChild(span);
-        ul.appendChild(li);
-
-        function filterMarkup() {
-            
-        }
+        document.querySelector("#browse-clear-filters")
+        .addEventListener("click", () => {
+            ul.innerHTML = "";
+        
+            filters.forEach(filter => {           
+                document.querySelectorAll(`input[name="${filter.type}"]`).forEach(input => {
+                    if (input.checked) {
+                        input.checked = false;
+                    }
+                });
+                removeFilter(filter);
+            });
+        });
     }
+
 });
