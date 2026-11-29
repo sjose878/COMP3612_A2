@@ -192,7 +192,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
             const td_btn = document.createElement("td");
             const btn = document.createElement("button");
-            btn.textContent = "Remove";
+            btn.textContent = "Remove x1";
             btn.classList.add("text-blue-900", "font-bold", "cursor-pointer", "hover:underline");
             btn.dataset.sku = item.sku;
             btn.addEventListener("click", removeCartItemHandler);
@@ -562,7 +562,7 @@ document.addEventListener("DOMContentLoaded", () => {
     function addBrowseProducts(products) {
         // Sort the products as specified by the sort select form.
         sortProducts(products);
-        
+
         const ul = document.querySelector("#browse-products-list");
         // Clear products when a new sort is applied.
         ul.innerHTML = "";
@@ -571,8 +571,10 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
+    /*
+    Gets the sort option that is selected and sorts products by the sort option.
+    */
     function sortProducts(products) {
-        // Sort products array
         const select = document.querySelector("#browse-sort select");
         if (select.value == "Product Name") {
             console.log("sorting by name");
@@ -588,29 +590,23 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     /*
-    Attaches event listener for sort options in browse view.
+    Attaches event listener for sort options in browse view. Selecting a sort option will update the browse view display to be sorted as specified.
     */
     function setUpBrowseSortHandler() {
         const select = document.querySelector("#browse-sort select");
         select.addEventListener("change", () => addBrowseProducts(data.products));
     }
-    setUpBrowseSortHandler();
+    setUpBrowseSortHandler(); // NOTE: move me into a main function?
 
     // Sorts products in alphabetical order
     function sortProductsByName(products) {
-        console.log("sortProductsByName invoked");
-        console.log(products);
         // Line taken from https://stackoverflow.com/questions/6712034/sort-array-by-firstname-alphabetically-in-javascript
         products.sort( (a,b) => a.title.localeCompare(b.title));
-        console.log("sort by name complete");
     }
 
     // Sorts products from lowest to highest price
     function sortProductsByPrice(products) {
-        console.log("sortProductsByPrice invoked");
-        console.log(products);
         products.sort( (a,b) => a.price - b.price);
-        console.log("sort by price complete");
     }
 
     /*
@@ -618,17 +614,15 @@ document.addEventListener("DOMContentLoaded", () => {
     Products with the same category are further sorted by their title.
     */
     function sortProductsByCategory(products) {
-        console.log("sortProductsByCategory invoked");
-        console.log(products);
         products.sort( (a,b) => {
+            // Line taken from https://stackoverflow.com/questions/6712034/sort-array-by-firstname-alphabetically-in-javascript
             let categoryCompare = a.category.localeCompare(b.category);
-            // If two products have the same category, sort by their name.
+            // If two products have the same category, sort by their name as the 2nd criteria.
             if (categoryCompare !== 0) {
                 return categoryCompare
             }
             return a.title.localeCompare(b.title);
         });
-        console.log("sort by category complete");   
     }
 
     function scrollProductImgs(product, i) {
