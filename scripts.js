@@ -940,7 +940,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
     // Remove filter from filters array.
     function removeFilter(value) {
-        let indexFilter = filters.findIndex(filter => filter.value === value);
+        let indexFilter = filters.findIndex(filter => filter.value === value.value);
         if (indexFilter !== -1) {
             filters.splice(indexFilter, 1);
         }
@@ -1010,9 +1010,8 @@ document.addEventListener("DOMContentLoaded", () => {
                         input.checked = false;
                     }
                 });
+                removeFilter(filter);
             });
-
-            filters.length = 0;
         });
     }
 
