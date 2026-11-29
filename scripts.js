@@ -116,9 +116,12 @@ document.addEventListener("DOMContentLoaded", () => {
     /*
     Constructor for filter instance
     */
-    function Filter(filter, param) {
-        this.filter = filter;
-        this.param = param;
+    function Filter() {
+        this.name = "";
+        this.category = "";
+        this.rating = 0;
+        this.priceMode = "";
+        this.price = 0;
     }
 
     /*
