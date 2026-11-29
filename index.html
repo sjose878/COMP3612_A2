@@ -54,13 +54,13 @@
       
       <div class="grid grid-cols-[1fr_3fr] gap-4">
         <aside class="bg-gray-200">
-          <h1 class="m-3 text-2xl"><strong>Departments</strong></h1>
+          <h1 class="m-3 text-2xl font-extrabold text-blue-500"><strong>Departments</strong></h1>
           <form id="browser-departments-form" class="ml-7 mr-7 min-h-screen">
             
             <details id="browse-name">
               <summary class="font-bold">Name</summary>
               <div id="browse-name-options" class="grid grid-cols-[1fr_5fr] gap-2 pb-3">
-                <input type="radio" name="name" class="peer/name">
+                <input type="checkbox" name="name" value="name" class="peer/name">
                 <input type="text" id="browse-name-input" placeholder="Find a product" class="bg-white max-w-50 border-2 border-gray-200 peer-checked/name:border-black cursor-not-allowed peer-checked/name:cursor-text">
               </div>
             </details>
@@ -68,21 +68,18 @@
             <details id="browse-category">
               <summary class="font-bold">Category</summary>
               <div id="browse-category-options" class="grid grid-cols-[1fr_5fr] gap-2 pb-3">
-                <!-- <input type="checkbox" id="browse-beauty-option" class="peer/beauty"><span class="peer-checked/beauty:font-bold">Beauty</span>
-                <input type="checkbox" id="browse-fragrances-option" class="peer/fragrances"><span class="peer-checked/fragrances:font-bold">Fragrance</span>
-                <input type="checkbox" id="browse-furniture-option" class="peer/furniture"><span class="peer-checked/furniture:font-bold">Furniture</span>
-                <input type="checkbox" id="browse-groceries-option" class="peer/groceries"><span class="peer-checked/groceries:font-bold">Groceries</span> -->
+                <!-- populate w/ JS -->
               </div>
             </details>
             <hr class="text-blue-900">
             <details id="browse-rating">
               <summary class="font-bold">Rating</summary>
               <div id="browse-rating-options" class="grid grid-cols-[1fr_5Fr] gap-1 pb-3 text-yellow-500">
-                <input type="radio" name="rating" id="browse-onestar-option" class="peer/onestar"><span class="peer-checked/onestar:animate-bounce">★</span>
-                <input type="radio" name="rating" id="browse-twostar-option" class="peer/twostar"><span class="peer-checked/twostar:animate-bounce">★★</span>
-                <input type="radio" name="rating" id="browse-threestar-option" class="peer/threestar"><span class="peer-checked/threestar:animate-bounce">★★★</span>
-                <input type="radio" name="rating" id="browse-fourstar-option" class="peer/fourstar"><span class="peer-checked/fourstar:animate-bounce">★★★★</span>
-                <input type="radio" name="rating" id="browse-fivestar-option" class="peer/fivestar"><span class="peer-checked/fivestar:animate-bounce">★★★★★</span>
+                <input type="checkbox" name="rating" value="1" id="browse-onestar-option" class="peer/onestar"><span class="peer-checked/onestar:animate-bounce">★</span>
+                <input type="checkbox" name="rating" value="2" id="browse-twostar-option" class="peer/twostar"><span class="peer-checked/twostar:animate-bounce">★★</span>
+                <input type="checkbox" name="rating" value="3" id="browse-threestar-option" class="peer/threestar"><span class="peer-checked/threestar:animate-bounce">★★★</span>
+                <input type="checkbox" name="rating" value="4" id="browse-fourstar-option" class="peer/fourstar"><span class="peer-checked/fourstar:animate-bounce">★★★★</span>
+                <input type="checkbox" name="rating" value="5" id="browse-fivestar-option" class="peer/fivestar"><span class="peer-checked/fivestar:animate-bounce">★★★★★</span>
             </div>
             <div id="browse-card"></div>
             </details>
@@ -91,12 +88,12 @@
               <summary class="font-bold">Price</summary>
               <div id="browse-rating-options" class="flex flex-row-reverse gap-2">
                 <div id="browse-under">
-                  <input type="radio" name="price" id="browse-under-option" class="peer/under"><span> Under</span>
+                  <input type="checkbox" name="price" value="under" id="browse-under-option" class="peer/under"><span> Under</span>
                   <input type="number" id="browse-under-input" min="0" placeholder="$" class="bg-white max-w-30 border-2 border-gray-200 peer-checked/under:border-black cursor-not-allowed peer-checked/under:cursor-text">
                 </div>
 
                 <div id="browse-over">
-                  <input type="radio" name="price" id="browse-over-option" class="peer/over"><span> Over</span>
+                  <input type="checkbox" name="price" value="over" id="browse-over-option" class="peer/over"><span> Over</span>
                   <input type="number" id="browse-over-input" min="0" placeholder="$" class="bg-white max-w-30 border-2 border-gray-200 peer-checked/over:border-black cursor-not-allowed peer-checked/over:cursor-text">
                 </div>
               </div>
