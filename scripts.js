@@ -994,5 +994,12 @@ document.addEventListener("DOMContentLoaded", () => {
         filters.forEach(filter => {
             ul.appendChild(createFilterMarkup(filter));
         });
+
+        document.querySelector("#browse-clear-filters")
+        .addEventListener("click", () => {
+            ul.innerHTML = "";
+            filters.forEach(filter => removeFilter(filter));
+        });
     }
+
 });
