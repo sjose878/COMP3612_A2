@@ -49,12 +49,12 @@
     <!--Browse View-->
     <div id="view-browser" class="hidden">
       <main class="bg-linear-to-r from bg-blue-500 to-cyan-500 text-yellow-300 m-10 p-5 rounded-2xl text-4xl font-bold">
-        <h1 class="flex justify-center"><strong>Browse for Products</strong></h1>
+        <h1 class="flex justify-center">Browse for Products</h1>
       </main>
       
       <div class="grid grid-cols-[1fr_3fr] gap-4">
         <aside class="bg-gray-200">
-          <h1 class="m-3 text-2xl font-extrabold text-blue-500"><strong>Departments</strong></h1>
+          <h1 class="m-3 text-3xl font-extrabold text-blue-500"><strong>Departments</strong></h1>
           <form id="browser-departments-form" class="ml-7 mr-7 min-h-screen">
             
             <details id="browse-name">
@@ -112,7 +112,7 @@
             </select>
           </form>
 
-          <span id="browse-results" class="font-bold ml-3">Results</span> <!-- find better type -->
+          <span id="browse-results" class="m-3 text-3xl font-extrabold text-blue-500">Results</span> <!-- find better type -->
           <button id="browse-clear-filters" class="border rounded-b-sm pl-3 pr-3 cursor-pointer">X Clear All</button>
           
             <!--populate w/ js. make them clickable to delete single filter?
@@ -214,7 +214,7 @@
 
     <!--Cart View-->
     <div id="view-cart" class="hidden">
-      <h1 class="text-center text-2xl m-3"><strong>Your Cart</strong></h1>
+      <h1 class="text-center text-3xl font-extrabold text-blue-500 pt-5 pb-3"><strong>Your Cart</strong></h1>
 
       <!--Show this when cart is empty, otherwise hide it-->
       <div id="empty-cart" class="font-bold text-center min-h-screen">Your cart is empty! Go shopping NOW!</div>
