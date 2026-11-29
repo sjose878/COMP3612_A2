@@ -1113,7 +1113,7 @@ document.addEventListener("DOMContentLoaded", () => {
                     input.checked = false;
                 }
             });
-            removeFilter(filter);
+            removeFilter(filter.value);
             // Update browse display.
             addBrowseProducts(data.products);
             li.remove();
