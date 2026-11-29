@@ -959,6 +959,11 @@ document.addEventListener("DOMContentLoaded", () => {
         btn.classList.add("cursor-pointer");
 
         btn.addEventListener("click", () => {
+            document.querySelectorAll(`input[name="${filter.type}"]`).forEach(input => {
+                if (input.checked) {
+                    input.checked = false;
+                }
+            });
             removeFilter(filter);
             li.remove();
         });
@@ -998,7 +1003,16 @@ document.addEventListener("DOMContentLoaded", () => {
         document.querySelector("#browse-clear-filters")
         .addEventListener("click", () => {
             ul.innerHTML = "";
-            filters.forEach(filter => removeFilter(filter));
+        
+            filters.forEach(filter => {           
+                document.querySelectorAll(`input[name="${filter.type}"]`).forEach(input => {
+                    if (input.checked) {
+                        input.checked = false;
+                    }
+                });
+            });
+
+            filters.length = 0;
         });
     }
 
