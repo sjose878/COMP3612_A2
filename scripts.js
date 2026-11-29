@@ -560,9 +560,12 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     function addBrowseProducts(products) {
+        // Sort the products as specified by the sort select form.
         sortProducts(products);
+        
         const ul = document.querySelector("#browse-products-list");
-
+        // Clear products when a new sort is applied.
+        ul.innerHTML = "";
         products.forEach(product => {
             ul.appendChild(addProductCard(product));
         });
@@ -587,9 +590,9 @@ document.addEventListener("DOMContentLoaded", () => {
     /*
     Attaches event listener for sort options in browse view.
     */
-    async function setUpBrowseSortHandler() {
+    function setUpBrowseSortHandler() {
         const select = document.querySelector("#browse-sort select");
-        select.addEventListener("change", ()=>addBrowseProducts(data.products));
+        select.addEventListener("change", () => addBrowseProducts(data.products));
     }
     setUpBrowseSortHandler();
 
