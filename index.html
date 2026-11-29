@@ -103,8 +103,8 @@
         </aside>
 
         <main class="bg-gray-200 pb-5">
-          <form id="browse-sort" class="m-3 mb-3">
-            <label>Sort by:</label>
+          <form id="browse-sort" class="m-3 mb-3 text-right">
+            <label class="font-bold">Sort by:</label>
             <select class="bg-white">
               <option>Product Name</option>
               <option>Price</option>
@@ -112,8 +112,10 @@
             </select>
           </form>
 
-          <span id="browse-results" class="m-3 text-3xl font-extrabold text-blue-500">Results</span> <!-- find better type -->
-          <button id="browse-clear-filters" class="border rounded-b-sm pl-3 pr-3 cursor-pointer">X Clear All</button>
+          <div class="text-center">
+            <span id="browse-results" class="m-3 text-3xl font-extrabold text-blue-500">Results</span>
+            <button id="browse-clear-filters" class="border rounded-b-sm pl-3 pr-3 cursor-pointer">X Clear All</button>
+          </div>
 
           <ul id="browse-applied-filters" class="flex flex-row gap-3 m-3">
             <!-- populate w/ JS -->
