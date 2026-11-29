@@ -25,6 +25,9 @@ document.addEventListener("DOMContentLoaded", () => {
     
     const pages = [{button: "home", view: "home"}, {button: "browser", view: "browser"}, {button: "cart", view: "cart"}, {button: "category", view: "category"}, {button: "logo", view: "home"}];
 
+    const filters =[];
+
+    
     /*
     Adds event listeners to buttons that will open and close a dialog element.\
 
@@ -108,6 +111,14 @@ document.addEventListener("DOMContentLoaded", () => {
         this.subtotal = () => {
             return this.price * this.quantity;
         };
+    }
+
+    /*
+    Constructor for filter instance
+    */
+    function Filter(filter, param) {
+        this.filter = filter;
+        this.param = param;
     }
 
     /*
@@ -520,6 +531,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
     function filterMaxPrice(prod_price, max_price) {
         return prod_price < max_price;
+    }
+
+    // Checks if a product's category is one of the filtered categories.
+    function filterCategory(prod_category, categories) {
+        return categories.includes(prod_category);
     }
 
     // creates product card for browse or featured products
