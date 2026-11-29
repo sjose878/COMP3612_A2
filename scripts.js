@@ -510,12 +510,14 @@ document.addEventListener("DOMContentLoaded", () => {
 
     function addCategoryFilter(categories) {
         const div = document.querySelector("#browse-category-options");
+        div.innerHTML = "";
         categories.forEach(category => {
             const input = document.createElement("input");
-            input.type = "radio";
+            input.type = "checkbox";
             input.name = "category";
             input.id = `browse-${category}-option`;
             input.className = `peer/${category}`;
+            input.value = category;
 
             const span = document.createElement("span");
             span.className = `peer-checked/${category}:font-bold`;
@@ -884,8 +886,32 @@ document.addEventListener("DOMContentLoaded", () => {
         document.querySelector("#view-browser").classList.remove("hidden");
     });
     
-    function filterCheckboxes() {
+    function getFilterValues() {
+        const filter_types = ["name", "category", "rating", "price"];
 
+        filter_types.forEach(filter => {
+            document.querySelectorAll(`input[name="${filter}"]`)
+            .forEach(input => { input.addEventListener("change", () => {
+                if (input.checked) {
+                    document.querySelectorAll(`input[name="${filter}"]`).forEach(other => {
+                        if (other !== input) {
+                            other.checked = false;
+                        }
+                    });
+
+                    if (input.value == "over") {
+                        console.log(filter, document.querySelector("#browse-over-input").value);
+                    } else if (input.value == "under") {
+                        console.log(filter, document.querySelector("#browse-under-input").value);
+                    } else if (input.value == "name") {
+                        console.log(filter, document.querySelector("#browse-name-input").value);
+                    } else {
+                        console.log(filter, input.value);
+                    }
+                }
+            })});
+        })
     }
-   
+
+    getFilterValues();
 });
