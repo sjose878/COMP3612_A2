@@ -992,7 +992,13 @@ document.addEventListener("DOMContentLoaded", () => {
     function filterProducts() {
         
     }
+    
+    /*
+    Creates the markup for a singular filter to be displayed in browse view.
+    Also creates the event handler to remove the markup.
 
+    @param: filter The current filter to be displayed
+    */
     function createFilterMarkup(filter) {
         const li = document.createElement("li");
         li.classList.add("border", "pl-2", "pr-2");
