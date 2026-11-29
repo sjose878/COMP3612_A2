@@ -958,7 +958,12 @@ document.addEventListener("DOMContentLoaded", () => {
     }
     // Remove filter from filters array.
     function removeFilter(value) {
-        let indexFilter = filters.findIndex(filter => filter.value === value);
+        console.log("value.value:" + value)
+        let indexFilter = filters.findIndex(filter => {
+            console.log("filter.value:" + filter.value);
+            return filter.value === value
+        });
+        console.log(indexFilter);
         if (indexFilter !== -1) {
             filters.splice(indexFilter, 1);
         }
