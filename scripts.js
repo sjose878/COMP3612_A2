@@ -3,10 +3,11 @@ document.addEventListener("DOMContentLoaded", () => {
     const data = JSON.parse(localStorage.getItem("data"));
     // Retrieve cart data from localStorage if it was already stored there.
     const cart = retrieveCartStorage();
-
+    // Keeps track of applied filters.
     const filters = [];
+
+    // Get product data from localStorage if already in localStorage
     if (data) {
-        // Put .then functions in a parent function?
         getCategories(data.products);
         addBrowseProducts(data.products);
         addFeaturedProducts(data.products);
@@ -18,16 +19,25 @@ document.addEventListener("DOMContentLoaded", () => {
         .then(data => {
             // Save product data to localStorage
             localStorage.setItem("data", JSON.stringify(data));
-
             getCategories(data.products);
             addBrowseProducts(data.products);
             addFeaturedProducts(data.products);
         });
     }
     
+    // The different page views.
     const pages = [{button: "home", view: "home"}, {button: "browser", view: "browser"}, {button: "cart", view: "cart"}, {button: "category", view: "category"}, {button: "logo", view: "home"}];
-
     
+    // Set up event handlers
+    addHeaderButtonEvents();
+    const checkout_btn = document.querySelector("#checkout-btn");
+    checkout_btn.addEventListener("click", checkout);
+    setUpSummarySelectHandler();
+    setUpCheckoutHandler();
+    setUpBrowseSortHandler();
+    getFilterValues();
+    setUpFilterProductsHandler();
+
     /*
     Adds event listeners to buttons that will open and close a dialog element.\
 
@@ -72,11 +82,7 @@ document.addEventListener("DOMContentLoaded", () => {
         addDialogPopUp("#about-us-dialog","#view-about-us","#nav-about-us-button", "#about-us-close-dialog");
     }
 
-    addHeaderButtonEvents();
-
-    // Add checkout event to checkout button. Place this in a function??
-    const checkout_btn = document.querySelector("#checkout-btn");
-    checkout_btn.addEventListener("click", checkout);
+    
 
     /* 
     Displays a toaster notification for a couple of seconds.
@@ -118,7 +124,13 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     /*
-    Constructor for filter instance
+    Constructor for a Filter instance.
+
+    @class
+    @param: type    which department filter is it. [name, category, rating, price]
+    @param: value   the criteria being filtered for.
+    @param: priceMode   tracks if filtering for products under or over a price. [over, under] EXCLUSIVE to type = price.
+    @param: nameInput   the value for name filter. EXCLUSIVE to type = name.
     */
     function Filter(type, value, priceMode, nameInput) {
         this.type = type,
@@ -455,14 +467,12 @@ document.addEventListener("DOMContentLoaded", () => {
         select_shipping.addEventListener("change", updateSummary);
         select_destination.addEventListener("change", updateSummary);
     }
-    setUpSummarySelectHandler(); // NOTE: move me to a main function?
 
     // Adds the checkout event handler to checkout button.
     function setUpCheckoutHandler() {
         const btn = document.querySelector("#checkout-btn");
         btn.addEventListener("click", checkout);
     }
-    setUpCheckoutHandler(); // NOTE: move me to a main function?
 
     /*
     Adds the event handler to the buttons 
@@ -680,7 +690,6 @@ document.addEventListener("DOMContentLoaded", () => {
         const select = document.querySelector("#browse-sort select");
         select.addEventListener("change", () => addBrowseProducts(data.products));
     }
-    setUpBrowseSortHandler(); // NOTE: move me into a main function?
 
     // Sorts products in alphabetical order
     function sortProductsByName(products) {
@@ -977,8 +986,6 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     };
 
-    getFilterValues(); // NOTE: put into main function?
-
     // Add a new Filter to filters array.
     function addFilter(type, value) {
         let priceMode = "N/A";
@@ -1085,7 +1092,6 @@ document.addEventListener("DOMContentLoaded", () => {
         price_div.addEventListener("change", () => addBrowseProducts(data.products));
 
     }
-    setUpFilterProductsHandler(); // NOTE: put me in main function?
     
     /*
     Creates the markup for a singular filter to be displayed in browse view.
@@ -1155,7 +1161,7 @@ document.addEventListener("DOMContentLoaded", () => {
                     }
                 });
                 removeFilter(filter.value);
-                // Update rowse display
+                // Update browse display
                 addBrowseProducts(data.products);
             });
         });
