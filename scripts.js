@@ -958,6 +958,11 @@ document.addEventListener("DOMContentLoaded", () => {
         btn.textContent = "X ";
         btn.classList.add("cursor-pointer");
 
+        btn.addEventListener("click", () => {
+            removeFilter(filter);
+            li.remove();
+        });
+
         const span = document.createElement("span");
         span.textContent = " ";
         if (filter.type == "rating") {
