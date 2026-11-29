@@ -572,19 +572,6 @@ document.addEventListener("DOMContentLoaded", () => {
         addCategories(categories, thumbnails); 
         addCategoryFilter(categories);
     }
-    
-    function filterName(prod_title, name) {
-        return prod_title === name;
-    }
-
-    function filterMaxPrice(prod_price, max_price) {
-        return prod_price < max_price;
-    }
-
-    // Checks if a product's category is one of the filtered categories.
-    function filterCategory(prod_category, categories) {
-        return categories.includes(prod_category);
-    }
 
     /*
     Creates the markup for the product card that is displayed in browse and
@@ -1048,6 +1035,25 @@ document.addEventListener("DOMContentLoaded", () => {
         } )
         return filteredProducts;
     }
+
+    // Make the department links update browse products when interacted.
+    function setUpFilterProductsHandler() {
+        const name_checkbox = document.querySelector("#browse-name-checkbox");
+        const name_input = document.querySelector("#browse-name-input");
+        name_checkbox.addEventListener("change", () => addBrowseProducts(data.products));
+        name_input.addEventListener("input", () => addBrowseProducts(data.products));
+
+        const category_div = document.querySelector("#browse-category-options");
+        category_div.addEventListener("change", () => addBrowseProducts(data.products));
+
+        const rating_div = document.querySelector("#browse-rating-options");
+        rating_div.addEventListener("change", () => addBrowseProducts(data.products));
+
+        const price_div = document.querySelector("#browse-price-options");
+        price_div.addEventListener("change", () => addBrowseProducts(data.products));
+
+    }
+    setUpFilterProductsHandler(); // NOTE: put me in main function?
     
     /*
     Creates the markup for a singular filter to be displayed in browse view.
