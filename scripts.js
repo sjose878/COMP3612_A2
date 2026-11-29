@@ -116,12 +116,10 @@ document.addEventListener("DOMContentLoaded", () => {
     /*
     Constructor for filter instance
     */
-    function Filter() {
-        this.name = "";
-        this.category = "";
-        this.rating = -1;
-        this.underPrice = -1;
-        this.overPrice = -1;
+    function Filter(type, value) {
+        this.type = type,
+        this.value = value
+        this
     }
 
     /*
@@ -906,10 +904,10 @@ document.addEventListener("DOMContentLoaded", () => {
                         }
                     });
                     // Save applied filters. Prevent duplicate filters.
-                    if (!filters.find(filter => filter === input.value)) {
-                        filters.push(input.value);
+                    if (!filters.find(filter => filter.value === input.value)) {
+                        addFilter(filter, input.value);
                     }
-                    console.log("filters:" + filters);
+                    console.log("filters length:" + filters.length);
 
                     if (input.value == "over") {
                         console.log(filter, document.querySelector("#browse-over-input").value);
@@ -924,7 +922,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 // Remove filter if unchecked.
                 if (!input.checked) {
                     removeFilter(input.value);
-                    console.log("filters:" + filters);
+                    console.log("filters length:" + filters.length);
                 }
             })});
         })
@@ -932,12 +930,23 @@ document.addEventListener("DOMContentLoaded", () => {
 
     getFilterValues();
 
+    // Add a new Filter to filters array.
+    function addFilter(type, value) {
+        console.log("addFilter invoked")
+        const filter = new Filter(type, value);
+        console.log(filter.type);
+        filters.push(filter);
+    }
     // Remove filter from filters array.
-    function removeFilter(filter) {
-        let indexFilter = filters.indexOf(filter);
+    function removeFilter(value) {
+        let indexFilter = filters.findIndex(filter => filter.value === value);
         if (indexFilter !== -1) {
             filters.splice(indexFilter, 1);
         }
+    }
+
+    function filterProducts() {
+        
     }
 
     /*
