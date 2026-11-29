@@ -378,7 +378,7 @@ document.addEventListener("DOMContentLoaded", () => {
             let match = shippingInfo.destinations.find(d => d.destination == destination);
             shippingPrice += match.shippingPrices[shipping.toLowerCase()];
         } else {
-            console.log("Destination not Canada, shipping is free!");
+            console.log("Merchandise price > $500, shipping is free!");
         }
         // Apply tax only if destination is Canada
         let taxPrice = 0;
@@ -572,9 +572,11 @@ document.addEventListener("DOMContentLoaded", () => {
         // Sort products array
         const select = document.querySelector("#browse-sort select");
         if (select.value == "Product Name") {
+            console.log("sorting by name");
             sortProductsByName(products);
         }
         if (select.value == "Price") {
+            console.log("sorting by price");
             sortProductsByPrice(products);
         }
         if (select.value == "Category") {
@@ -583,22 +585,24 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     /*
-    Attaches event listeners for sort options in browse view.
+    Attaches event listener for sort options in browse view.
     */
     function setUpBrowseSortHandler() {
         const select = document.querySelector("#browse-sort select");
         select.addEventListener("change", addBrowseProducts);
     }
     setUpBrowseSortHandler();
+
     // Sorts products in alphabetical order
     function sortProductsByName(products) {
+        console.log("sortProductsByName invoked");
         // Line taken from https://stackoverflow.com/questions/6712034/sort-array-by-firstname-alphabetically-in-javascript
         products.sort( (a,b) => a.title.localeCompare(b.title));
     }
 
     // Sorts products from lowest to highest price
     function sortProductsByPrice(products) {
-        console.log("Type of price:" + typeof(products[0].price));
+        //console.log("Type of price:" + typeof(products[0].price));
         products.sort( (a,b) => a.price - b.price);
     }
 
