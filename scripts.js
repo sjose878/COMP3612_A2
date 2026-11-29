@@ -3,6 +3,8 @@ document.addEventListener("DOMContentLoaded", () => {
     const data = JSON.parse(localStorage.getItem("data"));
     // Retrieve cart data from localStorage if it was already stored there.
     const cart = retrieveCartStorage();
+
+    const filters = [];
     if (data) {
         // Put .then functions in a parent function?
         getCategories(data.products);
@@ -24,8 +26,6 @@ document.addEventListener("DOMContentLoaded", () => {
     }
     
     const pages = [{button: "home", view: "home"}, {button: "browser", view: "browser"}, {button: "cart", view: "cart"}, {button: "category", view: "category"}, {button: "logo", view: "home"}];
-
-    const filters = [];
 
     
     /*
@@ -120,10 +120,11 @@ document.addEventListener("DOMContentLoaded", () => {
     /*
     Constructor for filter instance
     */
-    function Filter(type, value) {
+    function Filter(type, value, priceMode, nameInput) {
         this.type = type,
-        this.value = value
-        this
+        this.value = value,
+        this.priceMode = priceMode
+        this.nameInput = nameInput;
     }
 
     /*
@@ -637,13 +638,15 @@ document.addEventListener("DOMContentLoaded", () => {
     @param: products The array of every product.
     */
     function addBrowseProducts(products) {
+        // Apply filters if any.
+        const newProducts = filterProducts(products);
         // Sort the products as specified by the sort select form.
-        sortProducts(products);
+        sortProducts(newProducts);
 
         const ul = document.querySelector("#browse-products-list");
         // Clear products when a new sort is applied.
         ul.innerHTML = "";
-        products.forEach(product => {
+        newProducts.forEach(product => {
             ul.appendChild(addProductCard(product));
         });
     }
@@ -972,12 +975,28 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     };
 
-    getFilterValues();
+    getFilterValues(); // NOTE: put into main function?
 
     // Add a new Filter to filters array.
     function addFilter(type, value) {
+        let priceMode = "N/A";
+        let nameInput = "N/A";
+        // If price filter is being added, add which price filter it is.
+        if (value === "over") {
+            priceMode = "over";
+            value = document.querySelector("#browse-over-input").value;
+
+        }
+        if (value === "under") {
+            priceMode = "under";
+            value = document.querySelector("#browse-under-input").value;
+        }
+        // If name filter, add the name being searched for
+        if (value === "name") {
+            nameInput = document.querySelector("#browse-name-input").value;
+        }
         console.log("addFilter invoked")
-        const filter = new Filter(type, value);
+        const filter = new Filter(type, value, priceMode, nameInput);
         console.log(filter.type);
         filters.push(filter);
     }
@@ -989,8 +1008,45 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     }
 
-    function filterProducts() {
-        
+    function filterProducts(products) {
+        // Apply each filter
+        let filteredProducts = [...products];
+        filters.forEach(filter => {
+            let type = filter.type;
+
+            if (type == "name") {
+                filteredProducts = filteredProducts.filter(
+                    p => p.title.toLowerCase().includes(filter.nameInput.toLowerCase())
+                );
+            }
+            if (type == "category") {
+                filteredProducts = filteredProducts.filter(
+                    p => p.category === filter.value
+                );
+            }
+            if (type == "rating") {
+                // Round rating to nearest int.
+                filteredProducts = filteredProducts.filter(
+                    p => Math.round(p.rating) === Math.round(filter.value)
+                );
+            }
+            if (type == "price") {
+                if (filter.priceMode === "over") {
+                    console.log("OVER PRICE FILTER APPLIED " + filter.value)
+                    filteredProducts = filteredProducts.filter(
+                    p => p.price > Number(filter.value)
+                    );
+                }
+                if (filter.priceMode === "under") {
+                    console.log("UNDER PRICE FILTER APPLIED ")
+                    filteredProducts = filteredProducts.filter(
+                    p => p.price < Number(filter.value)
+                    );
+                }
+            }
+            
+        } )
+        return filteredProducts;
     }
     
     /*
