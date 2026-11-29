@@ -55,13 +55,14 @@
       <div class="grid grid-cols-[1fr_3fr] gap-4 mb-10">
         <aside class="bg-gray-200">
           <h1 class="m-3 text-3xl font-extrabold text-blue-500"><strong>Departments</strong></h1>
+          <p class="ml-3">Please enter input in text field before clicking checkbox.</p>
           <form id="browser-departments-form" class="ml-7 mr-7 min-h-screen">
             
             <details id="browse-name">
               <summary class="font-bold">Name</summary>
               <div id="browse-name-options" class="grid grid-cols-[1fr_5fr] gap-2 pb-3">
                 <input type="checkbox" id="browse-name-checkbox" name="name" value="name" class="peer/name">
-                <input type="text" id="browse-name-input" placeholder="Find a product" class="bg-white max-w-50 border-2 border-gray-200 peer-checked/name:border-black cursor-not-allowed peer-checked/name:cursor-text">
+                <input type="text" id="browse-name-input" placeholder="Find a product" class="bg-white max-w-50 border-2 border-gray-200 peer-checked/name:border-black peer-checked/name:cursor-text">
               </div>
             </details>
             <hr class="text-blue-900">
@@ -89,12 +90,12 @@
               <div id="browse-price-options" class="flex flex-row-reverse gap-2">
                 <div id="browse-under">
                   <input type="checkbox" name="price" value="under" id="browse-under-option" class="peer/under"><span> Under</span>
-                  <input type="number" id="browse-under-input" min="0" placeholder="$" class="bg-white max-w-30 border-2 border-gray-200 peer-checked/under:border-black cursor-not-allowed peer-checked/under:cursor-text">
+                  <input type="number" id="browse-under-input" min="0" placeholder="$" class="bg-white max-w-30 border-2 border-gray-200 peer-checked/under:border-black peer-checked/under:cursor-text">
                 </div>
 
                 <div id="browse-over">
                   <input type="checkbox" name="price" value="over" id="browse-over-option" class="peer/over"><span> Over</span>
-                  <input type="number" id="browse-over-input" min="0" placeholder="$" class="bg-white max-w-30 border-2 border-gray-200 peer-checked/over:border-black cursor-not-allowed peer-checked/over:cursor-text">
+                  <input type="number" id="browse-over-input" min="0" placeholder="$" class="bg-white max-w-30 border-2 border-gray-200 peer-checked/over:border-black peer-checked/over:cursor-text">
                 </div>
               </div>
             </details>
