@@ -587,23 +587,27 @@ document.addEventListener("DOMContentLoaded", () => {
     /*
     Attaches event listener for sort options in browse view.
     */
-    function setUpBrowseSortHandler() {
+    async function setUpBrowseSortHandler() {
         const select = document.querySelector("#browse-sort select");
-        select.addEventListener("change", addBrowseProducts);
+        select.addEventListener("change", ()=>addBrowseProducts(data.products));
     }
     setUpBrowseSortHandler();
 
     // Sorts products in alphabetical order
     function sortProductsByName(products) {
         console.log("sortProductsByName invoked");
+        console.log(products);
         // Line taken from https://stackoverflow.com/questions/6712034/sort-array-by-firstname-alphabetically-in-javascript
         products.sort( (a,b) => a.title.localeCompare(b.title));
+        console.log("sort by name complete");
     }
 
     // Sorts products from lowest to highest price
     function sortProductsByPrice(products) {
-        //console.log("Type of price:" + typeof(products[0].price));
+        console.log("sortProductsByPrice invoked");
+        console.log(products);
         products.sort( (a,b) => a.price - b.price);
+        console.log("sort by price complete");
     }
 
     /*
@@ -611,6 +615,8 @@ document.addEventListener("DOMContentLoaded", () => {
     Products with the same category are further sorted by their title.
     */
     function sortProductsByCategory(products) {
+        console.log("sortProductsByCategory invoked");
+        console.log(products);
         products.sort( (a,b) => {
             let categoryCompare = a.category.localeCompare(b.category);
             // If two products have the same category, sort by their name.
@@ -618,7 +624,8 @@ document.addEventListener("DOMContentLoaded", () => {
                 return categoryCompare
             }
             return a.title.localeCompare(b.title);
-        });   
+        });
+        console.log("sort by category complete");   
     }
 
     function scrollProductImgs(product, i) {
