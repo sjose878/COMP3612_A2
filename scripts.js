@@ -25,7 +25,7 @@ document.addEventListener("DOMContentLoaded", () => {
     
     const pages = [{button: "home", view: "home"}, {button: "browser", view: "browser"}, {button: "cart", view: "cart"}, {button: "category", view: "category"}, {button: "logo", view: "home"}];
 
-    const filters =[];
+    const filters = [];
 
     
     /*
@@ -512,7 +512,8 @@ document.addEventListener("DOMContentLoaded", () => {
         const div = document.querySelector("#browse-category-options");
         categories.forEach(category => {
             const input = document.createElement("input");
-            input.type = "checkbox";
+            input.type = "radio";
+            input.name = "category";
             input.id = `browse-${category}-option`;
             input.className = `peer/${category}`;
 
@@ -882,5 +883,9 @@ document.addEventListener("DOMContentLoaded", () => {
         pages.forEach(item => document.querySelector(`#view-${item.view}`).classList.add("hidden"));
         document.querySelector("#view-browser").classList.remove("hidden");
     });
+    
+    function filterCheckboxes() {
+
+    }
    
 });
