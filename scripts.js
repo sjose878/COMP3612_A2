@@ -924,9 +924,10 @@ document.addEventListener("DOMContentLoaded", () => {
                     removeFilter(input.value);
                     console.log("filters length:" + filters.length);
                 }
+                displayAppliedFilters();
             })});
-        })
-    }
+        });
+    };
 
     getFilterValues();
 
@@ -949,6 +950,34 @@ document.addEventListener("DOMContentLoaded", () => {
         
     }
 
+    function createFilterMarkup(filter) {
+        const li = document.createElement("li");
+        li.classList.add("border", "pl-2", "pr-2");
+
+        const btn = document.createElement("button");
+        btn.textContent = "X ";
+        btn.classList.add("cursor-pointer");
+
+        const span = document.createElement("span");
+        span.textContent = " ";
+        if (filter.type == "rating") {
+            span.textContent += "★".repeat(Number(filter.value));
+        } else if (filter.value == "name") {
+            span.textContent += document.querySelector("#browse-name-input").value;
+        } else if (filter.value == "under") {
+            span.textContent += "Under $" + document.querySelector("#browse-under-input").value;
+        } else if (filter.value == "over") {
+            span.textContent += "Over $" + document.querySelector("#browse-over-input").value;
+        } else {
+            const category = filter.value
+            span.textContent += category.charAt(0).toUpperCase() + category.replace("-", " ").slice(1);;
+        };
+
+        li.appendChild(btn);
+        li.appendChild(span);
+        return li;
+    }
+
     /*
     Displays what product filters are applied at the top of browse view.
     */
@@ -957,24 +986,8 @@ document.addEventListener("DOMContentLoaded", () => {
         ul.innerHTML = "";
 
         // TODO put markup in function and call it for every applied filter.
-
-
-        const li = document.createElement("li");
-        li.classList.add("border", "pl-2", "pr-2");
-
-        const btn = document.createElement("button");
-        btn.textContent = "X";
-        btn.classList.add("cursor-pointer");
-
-        const span = document.createElement("span");
-        span.textContent = "Example Filter";
-
-        li.appendChild(btn);
-        li.appendChild(span);
-        ul.appendChild(li);
-
-        function filterMarkup() {
-            
-        }
+        filters.forEach(filter => {
+            ul.appendChild(createFilterMarkup(filter));
+        });
     }
 });
